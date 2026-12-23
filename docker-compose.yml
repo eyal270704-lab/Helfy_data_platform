@@ -55,5 +55,23 @@ services:
       OFFSET_STORAGE_TOPIC: connect_offsets
       STATUS_STORAGE_TOPIC: connect_statuses
 
+  connect-init:
+    image: curlimages/curl:8.10.1
+    depends_on:
+      - connect
+    volumes:
+      - ./connect/mysql-connector.json:/config/mysql-connector.json:ro 
+    command: >
+      sh -c '
+        echo "Registering connector"
+        until curl -i --fail-with-body -X PUT -H "Content-Type: application/json" \
+          http://connect:8083/connectors/mysql-cdc/config \
+          -d @/config/mysql-connector.json
+        do
+          echo "Not ready, retrying in 5s"
+          sleep 5
+        done
+        echo "Done."
+      '
 volumes:
   mysql-data:
