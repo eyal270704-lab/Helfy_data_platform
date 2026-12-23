@@ -42,9 +42,9 @@ and are not counted in the pie chart.
 
 ## Addresses
 
-grafana: localhost:3001
-prometheus: localhost:9090
-consumer metrics: localhost:3000/metrics
-elasticsearch: localhost:9200
+- grafana: localhost:3001
+- prometheus: localhost:9090
+- consumer metrics: localhost:3000/metrics
+- elasticsearch: localhost:9200
 
 the passwords are for a local demo only.
