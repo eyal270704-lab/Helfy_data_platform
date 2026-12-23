@@ -8,8 +8,8 @@ MySQL → Debezium → Kafka → Node consumer → Fluent Bit → Elasticsearch 
 
 ## deploy steps
 1. clone the repo - 
-   ssh: git@github.com:eyal270704-lab/Helfy_data_platform.git
-   HTTPS: https://github.com/eyal270704-lab/Helfy_data_platform.git
+   - ssh: git@github.com:eyal270704-lab/Helfy_data_platform.git
+   - HTTPS: https://github.com/eyal270704-lab/Helfy_data_platform.git
 
 Prerequisites: Docker with Docker Compose
 
