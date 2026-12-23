@@ -73,5 +73,12 @@ services:
         done
         echo "Done."
       '
+  consumer:
+    build: ./consumer
+    depends_on:
+      - kafka
+    restart: unless-stopped
+    ports:
+      - "3000:3000"      
 volumes:
   mysql-data:
