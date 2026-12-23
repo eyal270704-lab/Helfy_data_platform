@@ -6,3 +6,12 @@ datasources:
     access: proxy
     url: http://prometheus:9090
     isDefault: true
+  
+  - name: Elasticsearch
+    uid: elasticsearch
+    type: elasticsearch
+    access: proxy
+    url: http://elasticsearch:9200
+    jsonData:
+      index: "cdc-events-*"
+      timeField: "@timestamp"
