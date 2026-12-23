@@ -1,0 +1,56 @@
+{
+  "uid": "cdc-dashboard",
+  "title": "CDC Dashboard",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "piechart",
+      "title": "Changes in the last hour by operation",
+      "gridPos": { "x": 0, "y": 0, "w": 24, "h": 9 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (operation) (increase(cdc_events_total{operation!=\"snapshot\"}[1h]))",
+          "legendFormat": "{{operation}}",
+          "instant": true
+        }
+      ],
+      "fieldConfig": { "defaults": { "decimals": 0 }, "overrides": [] },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "displayLabels": ["name", "value"],
+        "legend": { "showLegend": true, "displayMode": "table", "placement": "right", "values": ["value", "percent"] }
+      }
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "CDC events",
+      "gridPos": { "x": 0, "y": 9, "w": 24, "h": 14 },
+      "datasource": { "type": "elasticsearch", "uid": "elasticsearch" },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "operation:*",
+          "metrics": [{ "id": "1", "type": "raw_data", "settings": { "size": "500" } }],
+          "bucketAggs": [],
+          "timeField": "@timestamp"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "filterFieldsByName",
+          "options": { "include": { "names": ["@timestamp", "table", "operation", "before", "after"] } }
+        },
+        {
+          "id": "organize",
+          "options": { "indexByName": { "@timestamp": 0, "table": 1, "operation": 2, "before": 3, "after": 4 } }
+        }
+      ]
+    }
+  ]
+}
